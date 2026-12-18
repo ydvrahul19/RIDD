@@ -1,0 +1,12 @@
+{
+  "name": "Riddhi Medical — Clinic & Medical Store",
+  "short_name": "Riddhi Medical",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "theme_color": "#0b2e59",
+  "background_color": "#ffffff",
+  "display": "standalone",
+  "start_url": "/"
+}
