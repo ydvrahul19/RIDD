@@ -1,19 +1,19 @@
 import Icon from '@/components/Icon';
-import { PageHero, Img, SectionHead, Eyebrow, CtaBand } from '@/components/ui';
+import { PageHero, Img, SectionHead, CtaBand } from '@/components/ui';
 import { storeCats } from '@/data/content';
+import { seo } from '@/lib/seo';
 import { site, waLink } from '@/config/site';
 import { PHOTOS } from '@/lib/photo';
 
-export const metadata = { title: 'Medical store', description: '500+ genuine medicines, supplements, baby care, health devices and first aid at Riddhi Medical, Bhagwanpura, Alwar. Send your prescription on WhatsApp.' };
+export const metadata = seo({ title: '24-Hour Medical Store in Alwar, Bhagwanpura | Riddhi Medical', description: 'Medical store open day and night on Tijara Road, Alwar. 500+ genuine medicines, baby care, BP monitors and first aid. Check stock on WhatsApp: 80942 85616.', path: '/medical-store' });
 
 export default function Store() {
   return (
     <>
-      <PageHero title="Medical store" sub="500+ genuine medicines and health products — open 24 × 7 in Bhagwanpura, Alwar." crumbs={[[null, 'Medical store']]} img={PHOTOS.store} />
+      <PageHero path="/medical-store" title="Medical store" sub="500+ genuine medicines and health products — open 24 × 7 in Bhagwanpura, Alwar." crumbs={[[null, 'Medical store']]} img={PHOTOS.store} />
       <section className="sec">
         <div className="wrap split">
           <div>
-            <Eyebrow icon="wa">Order on WhatsApp</Eyebrow>
             <h2 className="h2">Send your prescription. We’ll keep it ready.</h2>
             <ol className="mini-steps">
               <li><b>1</b><span>Take a clear photo of your prescription or write the medicine names.</span></li>
@@ -28,7 +28,7 @@ export default function Store() {
       </section>
       <section className="sec sec-soft">
         <div className="wrap">
-          <SectionHead eyebrow="What we stock" icon="pill" title="Shop by category" sub="Tap a category to ask about availability and price on WhatsApp." center />
+          <SectionHead title="Shop by category" sub="Tap a category to ask about availability and price on WhatsApp." center />
           <div className="cats">
             {storeCats.map(c => (
               <a key={c.name} className="cat" href={waLink(`Hello ${site.name}! I’d like to ask about: ${c.name}.`)} target="_blank" rel="noopener">

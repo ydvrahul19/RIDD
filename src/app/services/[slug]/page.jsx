@@ -1,16 +1,17 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Icon from '@/components/Icon';
-import { PageHero, Img, ServiceCard, CtaBand } from '@/components/ui';
+import { PageHero, Img, Faq, ServiceList, CtaBand } from '@/components/ui';
 import { services, getService } from '@/data/services';
 import { getDoctor } from '@/data/doctors';
+import { seo, faqLd, JsonLd } from '@/lib/seo';
 import { site, waLink, callLink } from '@/config/site';
 
 export const generateStaticParams = () => services.map(s => ({ slug: s.slug }));
 export const dynamicParams = false;
 export async function generateMetadata({ params }) {
   const s = getService((await params).slug);
-  return s ? { title: s.name, description: s.short } : {};
+  return s ? seo({ title: s.seoTitle, description: `${s.short} At Riddhi Medical, Bhagwanpura, Alwar.`, path: `/services/${s.slug}` }) : {};
 }
 
 export default async function Service({ params }) {
@@ -20,7 +21,7 @@ export default async function Service({ params }) {
   const others = services.filter(x => x.slug !== s.slug).slice(0, 3);
   return (
     <>
-      <PageHero title={s.name} sub={s.short} crumbs={[['/services', 'Services'], [null, s.name]]} img={s.photo} />
+      <PageHero path={`/services/${s.slug}`} title={s.name} sub={s.short} crumbs={[['/services', 'Services'], [null, s.name]]} img={s.photo} />
       <section className="sec">
         <div className="wrap svc-detail">
           <div>
@@ -28,6 +29,9 @@ export default async function Service({ params }) {
             <p className="lead" style={{ marginTop: 28 }}>{s.intro}</p>
             <h2 className="h3">What’s included</h2>
             <ul className="ticks two">{s.includes.map(i => <li key={i}><Icon name="check" size={18} />{i}</li>)}</ul>
+            <h2 className="h3">Common questions</h2>
+            <Faq items={s.faqs} />
+            <JsonLd data={faqLd(s.faqs)} />
             {doc && (
               <Link href={`/doctors/${doc.slug}`} className="svc-doc">
                 <picture><source srcSet={doc.webp} type="image/webp" /><img src={doc.photo} alt="" style={{ objectPosition: doc.pos }} /></picture>
@@ -51,7 +55,7 @@ export default async function Service({ params }) {
       <section className="sec sec-soft">
         <div className="wrap">
           <h2 className="h2" style={{ marginBottom: 28 }}>Other services</h2>
-          <div className="sgrid">{others.map(x => <ServiceCard key={x.slug} s={x} />)}</div>
+          <ServiceList items={others} />
         </div>
       </section>
       <CtaBand />

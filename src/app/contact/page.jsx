@@ -1,11 +1,12 @@
 import Icon from '@/components/Icon';
 import ContactForm from '@/components/ContactForm';
 import { PageHero, Faq } from '@/components/ui';
+import { seo } from '@/lib/seo';
 import { site, callLink, waLink, mapsLink, mapsEmbed } from '@/config/site';
 import { faqs } from '@/data/content';
 import { PHOTOS } from '@/lib/photo';
 
-export const metadata = { title: 'Contact us', description: `Call, WhatsApp, email or visit ${site.name}, ${site.address.line1}, ${site.address.line2}. Open 24×7.` };
+export const metadata = seo({ title: 'Contact Riddhi Medical, Tijara Road, Bhagwanpura, Alwar', description: 'Address, map, phone and WhatsApp for Riddhi Medical: B-97 Ganpati Vihar, Tijara Road, Bhagwanpura, Alwar 301001. Open 24 hours.', path: '/contact' });
 
 export default function Contact() {
   const cards = [
@@ -16,7 +17,7 @@ export default function Contact() {
   ];
   return (
     <>
-      <PageHero title="Contact us" sub="We’re here for you — reach out any time and we’ll get back to you quickly." crumbs={[[null, 'Contact']]} img={PHOTOS.pharmacy} />
+      <PageHero path="/contact" title="Contact us" sub="We’re here for you — reach out any time and we’ll get back to you quickly." crumbs={[[null, 'Contact']]} img={PHOTOS.pharmacy} />
       <section className="sec">
         <div className="wrap">
           <div className="ccards">

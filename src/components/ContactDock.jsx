@@ -8,7 +8,7 @@ export default function ContactDock() {
     <>
       <div className="fab">
         <a className="fab-call" href={callLink()} aria-label={`Call ${site.name}`} title={site.phoneDisplay}><Icon name="phone" size={22} /></a>
-        <a className="fab-wa" href={waLink()} target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><Icon name="wa" size={28} />WhatsApp</a>
+        <a className="fab-wa" href={waLink()} target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><Icon name="wa" size={30} /></a>
       </div>
       <nav className="mbar" aria-label="Quick contact">
         <a className="m-call" href={callLink()}><Icon name="phone" size={20} />Call</a>

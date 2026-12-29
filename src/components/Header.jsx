@@ -20,7 +20,7 @@ export default function Header() {
       <div className="topbar">
         <div className="wrap">
           <a href={mapsLink()} target="_blank" rel="noopener" className="tb-addr"><Icon name="pin" size={15} />{site.address.line1}, Bhagwanpura, Alwar</a>
-          <span className="tb-r"><i className="live" />{site.hours}<span className="dot">·</span><a href={`mailto:${site.email}`} className="tb-mail">{site.email}</a><span className="dot tb-mail">·</span><a href={callLink()}><b>{site.phoneDisplay}</b></a></span>
+          <span className="tb-r"><i className="live" />{site.hours}<Link href="/hi" className="hi tb-hi" lang="hi">हिन्दी में पढ़ें</Link><a href={callLink()}><b>{site.phoneDisplay}</b></a></span>
         </div>
       </div>
       <header className={`hdr ${scrolled ? 'scrolled' : ''}`}>
@@ -29,7 +29,7 @@ export default function Header() {
           <nav className="nav" aria-label="Main">
             {NAV.map(([href, label]) => <Link key={href} href={href} className={on(href) ? 'on' : ''}>{label}</Link>)}
           </nav>
-          <Link href="/book" className="btn btn-cyan hdr-btn"><Icon name="cal" size={18} />Book Appointment</Link>
+          <Link href="/book" className="btn btn-cyan hdr-btn"><Icon name="cal" size={18} />Book a visit</Link>
           <button className="burger" onClick={() => setOpen(o => !o)} aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open}>
             <Icon name={open ? 'close' : 'menu'} size={26} />
           </button>

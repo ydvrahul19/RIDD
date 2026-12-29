@@ -1,12 +1,13 @@
 import Link from 'next/link';
 import Icon from '@/components/Icon';
-import { PageHero, Img, Eyebrow, SectionHead, DoctorCard, CtaBand } from '@/components/ui';
+import { PageHero, Img, SectionHead, DoctorCard, CtaBand } from '@/components/ui';
+import { seo } from '@/lib/seo';
 import { site } from '@/config/site';
 import { PHOTOS } from '@/lib/photo';
 import { doctors, staff } from '@/data/doctors';
 import { stats, reasons } from '@/data/content';
 
-export const metadata = { title: 'About us', description: `The story, mission and team behind ${site.name}, Bhagwanpura, Alwar — trusted clinic and medical store since ${site.since}.` };
+export const metadata = seo({ title: 'About Riddhi Medical: Clinic & Medical Store in Alwar since 2010', description: 'The people and story behind Riddhi Medical in Bhagwanpura, Alwar: two doctors, a nursing team and a medical store open 24 hours.', path: '/about' });
 
 const values = [
   ['user', 'Personalised care', 'Every patient receives individual attention — we take time to understand your condition fully.'],
@@ -17,11 +18,10 @@ const values = [
 export default function About() {
   return (
     <>
-      <PageHero title="About Riddhi Medical" sub="Our story, our mission and the compassionate team behind quality healthcare in Bhagwanpura, Alwar." crumbs={[[null, 'About']]} img={PHOTOS.bp2} />
+      <PageHero path="/about" title="About Riddhi Medical" sub="Our story, our mission and the compassionate team behind quality healthcare in Bhagwanpura, Alwar." crumbs={[[null, 'About']]} img={PHOTOS.bp2} />
       <section className="sec">
         <div className="wrap split">
           <div>
-            <Eyebrow icon="heart">Our story</Eyebrow>
             <h2 className="h2">Started with one promise: your health, our priority</h2>
             <p className="lead">Riddhi Medical was established with a single mission — to be Alwar’s most trusted, accessible and quality-focused healthcare destination. Located in the heart of Bhagwanpura, we serve families across Alwar with genuine medicines and compassionate physician care.</p>
             <p>We started with a single store and a single promise. Today, hundreds of families trust us for their everyday healthcare needs — from a simple prescription to a detailed consultation.</p>
@@ -39,7 +39,7 @@ export default function About() {
 
       <section className="sec sec-navy">
         <div className="wrap">
-          <SectionHead eyebrow="Our mission" icon="heart" title="You deserve more than just temporary relief" sub="We take a personalised and compassionate approach to your health — whether you’re visiting our pharmacy or consulting our doctors." center tone="dark" />
+          <SectionHead title="You deserve more than just temporary relief" sub="We take a personalised and compassionate approach to your health — whether you’re visiting our pharmacy or consulting our doctors." center tone="dark" />
           <div className="why three">{values.map(([ic, t, d]) => <div key={t}><span className="why-ic"><Icon name={ic} size={26} /></span><h3>{t}</h3><p>{d}</p></div>)}</div>
           <div className="stats">{stats.map(s => <div key={s.label}><b>{s.n.toLocaleString('en-IN')}<em>{s.suffix}</em></b><span>{s.label}</span></div>)}</div>
         </div>
@@ -47,7 +47,7 @@ export default function About() {
 
       <section className="sec">
         <div className="wrap">
-          <SectionHead eyebrow="Our team" icon="steth" title="The people behind your care" center />
+          <SectionHead title="The people behind your care" center />
           <div className="dgrid">{doctors.map(d => <DoctorCard key={d.slug} d={d} />)}</div>
           {staff.map(s => (
             <div className="staff" key={s.name}><span className="qi t-mint"><Icon name="user" size={24} /></span><div><b>{s.name}</b> <span className="pill-sm">{s.role} · {s.exp}</span><p>{s.text}</p></div></div>
@@ -57,7 +57,7 @@ export default function About() {
 
       <section className="sec sec-soft">
         <div className="wrap">
-          <SectionHead eyebrow="Why families choose us" icon="shield" title="What makes Riddhi Medical different" center />
+          <SectionHead title="What makes Riddhi Medical different" center />
           <div className="feat4">{reasons.map(r => <div key={r.title}><span className="qi t-cyan"><Icon name={r.icon} /></span><h3>{r.title}</h3><p>{r.text}</p></div>)}</div>
         </div>
       </section>

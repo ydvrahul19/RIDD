@@ -6,7 +6,8 @@ Every Call / WhatsApp button goes to **+91 80942 85616**.
 ## Pages
 | URL | Page |
 |---|---|
-| `/` | Home: auto-sliding photo banner, quick contact bar, welcome, services, why us + stats, doctors, how it works, medical store, reviews, FAQ + map |
+| `/` | Home: doctors, which doctor to see, services, medical store, WhatsApp follow-ups (appears once the bot is connected), reviews, FAQ + map |
+| `/hi` | Hindi home page |
 | `/about` | Story, mission, stats, team, why families choose us |
 | `/doctors` | Both doctors + nursing staff |
 | `/doctors/dr-babulal-yadav`, `/doctors/dr-sarita-yadav` | Full profile pages with booking |
@@ -16,14 +17,16 @@ Every Call / WhatsApp button goes to **+91 80942 85616**.
 | `/contact` | Contact cards, message form → WhatsApp, map, FAQ |
 | `/privacy-policy` | Privacy policy |
 
-Phones get a fixed **Call · WhatsApp · Book** bar at the bottom; desktops get floating Call + WhatsApp buttons.
+Phones get a fixed **Call · WhatsApp · Book** bar at the bottom; computers get floating Call + WhatsApp buttons.
 
 ## Where to edit
 - Name, phone, WhatsApp, email, address, hours: `src/config/site.js`
 - Doctors (bios, hospitals, photos): `src/data/doctors.js`
 - Services: `src/data/services.js`
 - Stats, reviews, FAQ, store categories: `src/data/content.js`
-- Home banner slides: `src/components/HeroSlider.jsx`
+- Home top section: `src/components/Hero.jsx` · Hindi page: `src/app/hi/page.jsx`
+- Google titles and descriptions: `seoTitle` / `seoDesc` in the data files, `metadata` at the top of each page
+- WhatsApp bot: see **BOT-SETUP.md**
 - Colours & design: `src/app/globals.css`
 
 ## Photos
@@ -44,7 +47,7 @@ This folder is already a Git repository (branch `main`).
 2. vercel.com/new → Import the repo → Framework Preset **Next.js** → Deploy.
    If you reuse the old Vercel project, change Settings → Framework Preset from "Other" to **Next.js**, then redeploy.
 
-No database or environment variables are needed.
+The live address is set as `url` in `src/config/site.js`. The bot needs the variables in `.env.example`.
 
 ## Run locally
 ```

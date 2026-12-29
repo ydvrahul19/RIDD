@@ -3,11 +3,12 @@
 // ================================================================
 export const site = {
   name: 'Riddhi Medical',
+  url: 'https://www.riddhimedical.in',      // live address, used for Google and share links
   tagline: 'Clinic & Medical Store',
   taglineHi: 'आपका स्वास्थ्य, हमारी प्राथमिकता — हमेशा।',
   since: 2010,
   description:
-    'Riddhi Medical, Bhagwanpura, Alwar — general physician Dr. Babulal Yadav (Ex-Army, 18+ years) and gynaecologist Dr. Sarita Yadav, with a complete medical store. Open 24×7. Call or WhatsApp +91 80942 85616.',
+    'Clinic and medical store in Bhagwanpura, Alwar, open 24 hours. General physician Dr. Babulal Yadav, gynaecologist Dr. Sarita Yadav. Call 80942 85616.',
 
   // Phone & WhatsApp (used by every Call / WhatsApp button)
   phoneDisplay: '+91 80942 85616',

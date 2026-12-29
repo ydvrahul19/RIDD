@@ -2,53 +2,44 @@ import Link from 'next/link';
 import Icon from './Icon';
 import { photo } from '@/lib/photo';
 import { site, callLink, waLink } from '@/config/site';
+import { crumbsLd, JsonLd } from '@/lib/seo';
 
 export function Img({ id, alt, className, sizes = '(max-width: 760px) 100vw, 50vw', eager, style }) {
   const p = photo(id);
   return <img className={className} src={p.src} srcSet={p.srcSet} sizes={sizes} alt={alt} loading={eager ? 'eager' : 'lazy'} style={style} />;
 }
 
-export function PageHero({ title, sub, crumbs = [], img }) {
+/** path = this page's own address, used for the breadcrumb Google shows. */
+export function PageHero({ title, sub, crumbs = [], img, path }) {
   return (
-    <section className="phero">
-      {img && <Img id={img} alt="" className="phero-img" sizes="100vw" eager />}
-      <div className="phero-shade" />
+    <section className={`phero ${img ? '' : 'plain'}`}>
       <div className="wrap phero-in">
-        <nav className="crumbs" aria-label="Breadcrumb">
-          <Link href="/">Home</Link>
-          {crumbs.map(([href, label]) => <span key={label}><i>/</i>{href ? <Link href={href}>{label}</Link> : label}</span>)}
-        </nav>
-        <h1>{title}</h1>
-        {sub && <p>{sub}</p>}
+        <div>
+          <nav className="crumbs" aria-label="Breadcrumb">
+            <Link href="/">Home</Link>
+            {crumbs.map(([href, label]) => <span key={label}><i>/</i>{href ? <Link href={href}>{label}</Link> : label}</span>)}
+          </nav>
+          <h1>{title}</h1>
+          {sub && <p>{sub}</p>}
+        </div>
+        {img && <Img id={img} alt="" className="phero-img" sizes="(max-width: 860px) 100vw, 45vw" eager />}
       </div>
+      {path && <JsonLd data={crumbsLd(crumbs.map(([href, label]) => [href || path, label]))} />}
     </section>
   );
 }
 
-export function Eyebrow({ icon = 'plus', children, tone }) {
-  return <span className={`eyebrow ${tone || ''}`}><Icon name={icon} size={15} />{children}</span>;
+export function SectionHead({ title, sub, center }) {
+  return <div className={`shead ${center ? 'center' : ''}`}><h2>{title}</h2>{sub && <p>{sub}</p>}</div>;
 }
 
-export function SectionHead({ eyebrow, icon, title, sub, center, tone }) {
+export function ServiceList({ items }) {
   return (
-    <div className={`shead ${center ? 'center' : ''}`}>
-      {eyebrow && <Eyebrow icon={icon} tone={tone}>{eyebrow}</Eyebrow>}
-      <h2>{title}</h2>
-      {sub && <p>{sub}</p>}
-    </div>
-  );
-}
-
-export function ServiceCard({ s }) {
-  return (
-    <Link href={`/services/${s.slug}`} className="scard">
-      <div className="scard-img"><Img id={s.photo} alt="" sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 33vw" /><span className={`scard-ic t-${s.color}`}><Icon name={s.icon} size={24} /></span></div>
-      <div className="scard-bd">
-        <h3>{s.name}</h3>
-        <p>{s.short}</p>
-        <span className="more">Learn more <Icon name="arrow" size={16} /></span>
-      </div>
-    </Link>
+    <ul className="slist">
+      {items.map(s => (
+        <li key={s.slug}><Link href={`/services/${s.slug}`}><Icon name={s.icon} size={30} /><span><b>{s.name}</b><small>{s.short}</small></span></Link></li>
+      ))}
+    </ul>
   );
 }
 
@@ -94,11 +85,10 @@ export function Faq({ items }) {
   );
 }
 
-export function CtaBand({ title = 'Need a doctor or medicines? We’re open right now.', text = 'Call or WhatsApp Riddhi Medical any time — day or night.' }) {
+export function CtaBand({ title = 'Need a doctor or medicines? Call us now.', text = 'We answer day and night, every day of the year.' }) {
   return (
     <section className="wrap">
       <div className="cta">
-        <svg className="cta-cross" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z" /></svg>
         <div><h2>{title}</h2><p>{text}</p></div>
         <div className="row-btns">
           <a className="btn btn-white btn-lg" href={callLink()}><Icon name="phone" size={20} />{site.phoneDisplay}</a>

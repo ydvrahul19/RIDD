@@ -1,16 +1,17 @@
 import Icon from '@/components/Icon';
 import BookingForm from '@/components/BookingForm';
 import { PageHero } from '@/components/ui';
+import { seo } from '@/lib/seo';
 import { site, callLink, waLink, mapsLink } from '@/config/site';
 import { PHOTOS } from '@/lib/photo';
 
-export const metadata = { title: 'Book an appointment', description: `Book a consultation with Dr. Babulal Yadav or Dr. Sarita Yadav at ${site.name}, Alwar — on WhatsApp or by phone.` };
+export const metadata = seo({ title: 'Book a Doctor’s Appointment in Alwar | Riddhi Medical', description: 'Book Dr. Babulal Yadav (general physician) or Dr. Sarita Yadav (gynaecologist) in Alwar on WhatsApp or by phone: 80942 85616.', path: '/book' });
 
 export default async function Book({ searchParams }) {
   const { doctor = 'babulal' } = await searchParams;
   return (
     <>
-      <PageHero title="Book an appointment" sub="Take the first step toward better health. Your booking goes straight to our WhatsApp." crumbs={[[null, 'Book appointment']]} img={PHOTOS.bp} />
+      <PageHero path="/book" title="Book an appointment" sub="Take the first step toward better health. Your booking goes straight to our WhatsApp." crumbs={[[null, 'Book appointment']]} img={PHOTOS.bp} />
       <section className="sec">
         <div className="wrap book">
           <BookingForm initial={String(doctor)} />

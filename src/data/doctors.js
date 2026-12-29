@@ -2,6 +2,8 @@ export const doctors = [
   {
     slug: 'dr-babulal-yadav',
     short: 'babulal',
+    seoTitle: 'Dr. Babulal Yadav, General Physician in Alwar | Riddhi Medical',
+    seoDesc: 'Consult Dr. Babulal Yadav, ex-Army senior general physician in Bhagwanpura, Alwar, for fever, diabetes, BP, thyroid and check-ups. Book: 80942 85616.',
     name: 'Dr. Babulal Yadav',
     role: 'Sr. General Physician',
     title: 'Founder & Senior General Physician',
@@ -24,6 +26,8 @@ export const doctors = [
   {
     slug: 'dr-sarita-yadav',
     short: 'sarita',
+    seoTitle: 'Dr. Sarita Yadav, Gynaecologist in Alwar | Riddhi Medical',
+    seoDesc: 'Consult Dr. Sarita Yadav, gynaecologist and obstetrician in Alwar, for pregnancy check-ups, period problems and women’s health. Book: 80942 85616.',
     name: 'Dr. Sarita Yadav',
     role: 'Gynaecologist & Obstetrician',
     title: 'Co-Founder · Gynaecologist & Obstetrician',

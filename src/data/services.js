@@ -2,7 +2,9 @@ import { PHOTOS } from '@/lib/photo';
 
 export const services = [
   {
-    slug: 'general-physician', icon: 'steth', photo: PHOTOS.bp, color: 'navy',
+    slug: 'general-physician', seoTitle: 'General Physician in Alwar, Bhagwanpura | Riddhi Medical',
+    faqs: [['Do I need an appointment to see the physician?', 'Please call or WhatsApp 80942 85616 first. The store is open all the time, but the doctor’s timings can change.'], ['What should I bring?', 'Bring old prescriptions, recent test reports and the medicines you take now, or clear photos of them.']],
+    icon: 'steth', photo: PHOTOS.bp, color: 'navy',
     name: 'General Physician', doctor: 'dr-babulal-yadav',
     short: 'Expert consultations for fever, infections, diabetes, BP, thyroid and all common conditions — for every age.',
     intro: 'Most health problems start with a good general physician. Dr. Babulal Yadav listens carefully, examines thoroughly and explains your diagnosis and treatment clearly — whether it’s a seasonal fever or long-term diabetes and blood pressure care.',
@@ -10,7 +12,9 @@ export const services = [
     tags: ['Fever', 'Diabetes', 'BP', 'Thyroid'],
   },
   {
-    slug: 'womens-health', icon: 'woman', photo: PHOTOS.ultrasound, color: 'rose',
+    slug: 'womens-health', seoTitle: 'Gynaecologist in Alwar: Pregnancy & Women’s Health | Riddhi Medical',
+    faqs: [['Which days is Dr. Sarita Yadav available in Alwar?', 'She also serves at Sanjeevni Hospital, Kotputli, so her days change. Call or WhatsApp 80942 85616 to confirm.'], ['What should I bring to a pregnancy check-up?', 'Bring your Mamta card if you have one, earlier scan and blood reports, and a list of medicines you are taking.'], ['When should I not wait for an appointment?', 'For heavy bleeding, severe pain, fits or the baby moving less than usual, go to the nearest hospital or call 108 immediately.']],
+    icon: 'woman', photo: PHOTOS.ultrasound, color: 'rose',
     name: 'Women’s Health & Pregnancy', doctor: 'dr-sarita-yadav',
     short: 'Gynaecology and obstetric care with Dr. Sarita Yadav — from routine visits to high-risk pregnancies.',
     intro: 'Dr. Sarita Yadav provides compassionate, private and personalised care for women at every stage of life — routine gynaecology consultations, antenatal care through pregnancy, and support for high-risk pregnancies.',
@@ -18,7 +22,9 @@ export const services = [
     tags: ['Gynaecology', 'Antenatal', 'Pregnancy'],
   },
   {
-    slug: 'pharmacy', icon: 'pill', photo: PHOTOS.pharmacy, color: 'cyan',
+    slug: 'pharmacy', seoTitle: 'Pharmacy in Alwar Open 24 Hours: Medicines | Riddhi Medical',
+    faqs: [['Is the pharmacy open at night?', 'Yes, 24 hours a day, 7 days a week, including festivals.'], ['Can I check if a medicine is in stock?', 'Yes. Send a photo of your prescription on WhatsApp to 80942 85616 and we will confirm stock and price.'], ['Can I buy without a prescription?', 'Everyday items, yes. Prescription medicines are given only against a valid prescription.']],
+    icon: 'pill', photo: PHOTOS.pharmacy, color: 'cyan',
     name: 'Pharmacy & Medicines',
     short: 'Allopathic, ayurvedic and homeopathic medicines — prescription and OTC, all genuine brands.',
     intro: 'Our medical store stocks 500+ genuine, quality-assured medicines and health products. Bring your prescription or send it on WhatsApp — we’ll check availability and explain dosage clearly.',
@@ -26,7 +32,9 @@ export const services = [
     tags: ['Allopathic', 'Ayurvedic', 'Homeopathic'],
   },
   {
-    slug: 'health-supplements', icon: 'leaf', photo: PHOTOS.store, color: 'mint',
+    slug: 'health-supplements', seoTitle: 'Vitamins & Health Supplements in Alwar | Riddhi Medical',
+    faqs: [['Which supplement should I take?', 'Ask our doctor or pharmacist first, especially if you are pregnant, have a long-term illness or take other medicines.'], ['Do you keep protein powder and calcium?', 'Yes, along with vitamin D3, B12, iron and multivitamins. WhatsApp us to check a brand.']],
+    icon: 'leaf', photo: PHOTOS.store, color: 'mint',
     name: 'Health Supplements',
     short: 'Vitamins, minerals, protein and immunity boosters for adults, seniors and children.',
     intro: 'The right supplement can make a real difference — but only the right one. We stock trusted brands and help you choose what suits your age, diet and health condition.',
@@ -34,7 +42,9 @@ export const services = [
     tags: ['Vitamins', 'Protein', 'Immunity'],
   },
   {
-    slug: 'baby-and-mother-care', icon: 'baby', photo: PHOTOS.pregnancy, color: 'sun',
+    slug: 'baby-and-mother-care', seoTitle: 'Baby & Mother Care Products in Alwar | Riddhi Medical',
+    faqs: [['Do you stock diapers and baby food?', 'Yes. Send us the brand and size on WhatsApp and we will confirm it is available.'], ['Can I get advice after delivery?', 'Yes. Call 80942 85616 to ask about a consultation with Dr. Sarita Yadav.']],
+    icon: 'baby', photo: PHOTOS.pregnancy, color: 'sun',
     name: 'Baby & Mother Care',
     short: 'Baby nutrition, skincare, diapers, prenatal vitamins and post-natal care products.',
     intro: 'Everything for mothers and little ones in one place — from prenatal vitamins during pregnancy to baby food, diapers and gentle skincare after delivery, from brands families trust.',
@@ -42,7 +52,9 @@ export const services = [
     tags: ['Baby', 'Mother', 'Nutrition'],
   },
   {
-    slug: 'surgical-and-devices', icon: 'heart', photo: PHOTOS.devices, color: 'navy',
+    slug: 'surgical-and-devices', seoTitle: 'BP Monitor, Glucometer & Surgical Store in Alwar | Riddhi Medical',
+    faqs: [['Will you show me how to use a BP monitor or glucometer?', 'Yes, ask our staff to show you when you buy it.'], ['Do you keep test strips?', 'Yes. Strips must match your machine, so send us the model name on WhatsApp.']],
+    icon: 'heart', photo: PHOTOS.devices, color: 'navy',
     name: 'Surgical, First Aid & Devices',
     short: 'Bandages, gloves, BP monitors, glucometers, oximeters, nebulizers and surgical supplies.',
     intro: 'Monitor your health at home and be ready for small emergencies. We stock reliable health devices and a complete range of first-aid and surgical supplies.',
@@ -50,7 +62,9 @@ export const services = [
     tags: ['BP monitors', 'Glucometers', 'First aid'],
   },
   {
-    slug: 'diagnostic-support', icon: 'flask', photo: PHOTOS.lab, color: 'cyan',
+    slug: 'diagnostic-support', seoTitle: 'Lab Test Guidance & Report Help in Alwar | Riddhi Medical',
+    faqs: [['Do you do the tests yourselves?', 'We refer you for lab tests, tell you how to prepare and help you understand the report.'], ['Can I send my report on WhatsApp?', 'Yes. The doctor may still ask you to visit before giving advice.']],
+    icon: 'flask', photo: PHOTOS.lab, color: 'cyan',
     name: 'Diagnostic Support',
     short: 'Lab test referrals, health check-up guidance and help understanding your reports.',
     intro: 'Not sure which tests you need, or what your report means? We help with lab test referrals, health check-up packages and explaining your results in simple words.',

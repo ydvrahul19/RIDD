@@ -23,6 +23,7 @@ export default function Footer() {
           <ul>
             {NAV.slice(1).map(([h, l]) => <li key={h}><Link href={h}>{l}</Link></li>)}
             {doctors.map(d => <li key={d.slug}><Link href={`/doctors/${d.slug}`}>{d.name}</Link></li>)}
+            <li><Link href="/hi" className="hi" lang="hi">हिन्दी</Link></li>
             <li><Link href="/book">Book appointment</Link></li>
             <li><Link href="/privacy-policy">Privacy policy</Link></li>
           </ul>

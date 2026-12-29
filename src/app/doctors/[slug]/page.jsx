@@ -4,6 +4,7 @@ import Icon from '@/components/Icon';
 import { PageHero, CtaBand } from '@/components/ui';
 import { doctors, getDoctor } from '@/data/doctors';
 import { getService } from '@/data/services';
+import { seo } from '@/lib/seo';
 import { site, waLink, callLink } from '@/config/site';
 import { PHOTOS } from '@/lib/photo';
 
@@ -11,7 +12,7 @@ export const generateStaticParams = () => doctors.map(d => ({ slug: d.slug }));
 export const dynamicParams = false;
 export async function generateMetadata({ params }) {
   const d = getDoctor((await params).slug);
-  return d ? { title: `${d.name} — ${d.role}`, description: d.bio[0], openGraph: { images: [d.photo] } } : {};
+  return d ? seo({ title: d.seoTitle, description: d.seoDesc, path: `/doctors/${d.slug}`, image: d.photo }) : {};
 }
 
 export default async function Doctor({ params }) {
@@ -20,7 +21,7 @@ export default async function Doctor({ params }) {
   const svc = getService(d.service);
   return (
     <>
-      <PageHero title={d.name} sub={d.title} crumbs={[['/doctors', 'Doctors'], [null, d.name]]} img={d.accent === 'rose' ? PHOTOS.ultrasound : PHOTOS.bp} />
+      <PageHero path={`/doctors/${d.slug}`} title={d.name} sub={d.title} crumbs={[['/doctors', 'Doctors'], [null, d.name]]} img={d.accent === 'rose' ? PHOTOS.ultrasound : PHOTOS.bp} />
       <section className="sec">
         <div className="wrap profile">
           <aside className={`p-card ${d.accent}`}>
@@ -35,7 +36,7 @@ export default async function Doctor({ params }) {
             </div>
           </aside>
           <div className="p-main">
-            <h2 className="h3">About {d.name.replace('Dr. ', 'Dr. ')}</h2>
+            <h2 className="h3">About {d.name}</h2>
             {d.bio.map(p => <p key={p.slice(0, 20)} className="p-text">{p}</p>)}
             <h2 className="h3">Highlights</h2>
             <ul className="ticks two">{d.highlights.map(h => <li key={h}><Icon name="check" size={18} />{h}</li>)}</ul>
